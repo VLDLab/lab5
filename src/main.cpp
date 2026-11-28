@@ -1,4 +1,4 @@
-#include "LabCatalog.h"
+ï»¿#include "LabCatalog.h"
 #include "LabPc.h"
 #include "Money.h"
 
@@ -22,15 +22,15 @@ int main() {
 
     Money a(150, 50);
     Money b(49, 75);
-    std::cout << "[1] Àðèôìåòèêà Money:\n"
+    std::cout << "[1] ÐÑ€Ð¸Ñ„Ð¼ÐµÑ‚Ð¸ÐºÐ° Money:\n"
         << "    a = " << a << ", b = " << b << '\n'
         << "    a + b = " << (a + b) << ", a - b = " << (a - b)
         << ", a * 2 = " << (a * 2) << ", 2 * b = " << (2 * b)
         << ", -b = " << (-b) << "\n\n";
 
     const LabPc sample{ "INV-101", "Dell OptiPlex 7090", "Core i7-11700", 32, Money(18450, 0) };
-    std::cout << "[2] Ïîòîêîâå âèâåäåííÿ (operator<<) òà â³äíîâëåííÿ ïðàïîðö³â:\n"
-        << "    " << sample << " | ÷èñëî ï³ñëÿ ïîòîêó: " << 42 << "\n\n";
+    std::cout << "[2] ÐŸÐ¾Ñ‚Ð¾ÐºÐ¾Ð²Ðµ Ð²Ð¸Ð²ÐµÐ´ÐµÐ½Ð½Ñ operator Ñ‚Ð° Ð²Ñ–Ð´Ð½Ð¾Ð²Ð»ÐµÐ½Ð½Ñ Ð¿Ñ€Ð°Ð¿Ð¾Ñ€Ñ†Ñ–Ð²:\n"
+        << "    " << sample << " | Ñ‡Ð¸ÑÐ»Ð¾ Ð¿Ñ–ÑÐ»Ñ Ð¿Ð¾Ñ‚Ð¾ÐºÑƒ: " << 42 << "\n\n";
 
     LabCatalog catalog;
     catalog.addPc({ "INV-103", "HP Z2 G8", "Xeon W-1370", 64, Money(34200, 50) });
@@ -42,27 +42,27 @@ int main() {
     std::vector<LabPc> sorted_pcs = catalog.items();
     std::sort(sorted_pcs.begin(), sorted_pcs.end());
 
-    std::cout << "[3] Â³äñîðòîâàíèé êàòàëîã ÏÊ (std::sort):\n";
+    std::cout << "[3] Ð’Ñ–Ð´ÑÐ¾Ñ€Ñ‚Ð¾Ð²Ð°Ð½Ð¸Ð¹ ÐºÐ°Ñ‚Ð°Ð»Ð¾Ð³ ÐŸÐš:\n";
     for (const auto& pc : sorted_pcs) {
         std::cout << "    " << pc << '\n';
     }
 
     std::set<LabPc> pc_set(catalog.items().begin(), catalog.items().end());
-    std::cout << "\n[4] Ïåðåâ³ðêà óí³êàëüíîñò³ òà çàãàëüíî¿ âàðòîñò³:\n"
-        << "    Åëåìåíò³â ó std::vector: " << catalog.items().size()
-        << ", óí³êàëüíèõ ó std::set: " << pc_set.size() << '\n'
-        << "    Çàãàëüíà çàëèøêîâà áàëàíñîâà âàðò³ñòü (std::accumulate): "
+    std::cout << "\n[4] ÐŸÐµÑ€ÐµÐ²Ñ–Ñ€ÐºÐ° ÑƒÐ½Ñ–ÐºÐ°Ð»ÑŒÐ½Ð¾ÑÑ‚Ñ– Ñ‚Ð° Ð·Ð°Ð³Ð°Ð»ÑŒÐ½Ð¾Ñ— Ð²Ð°Ñ€Ñ‚Ð¾ÑÑ‚Ñ–:\n"
+        << "    Ð•Ð»ÐµÐ¼ÐµÐ½Ñ‚Ñ–Ð² Ñƒ std::vector: " << catalog.items().size()
+        << ", ÑƒÐ½Ñ–ÐºÐ°Ð»ÑŒÐ½Ð¸Ñ… Ñƒ std::set: " << pc_set.size() << '\n'
+        << "    Ð—Ð°Ð³Ð°Ð»ÑŒÐ½Ð° Ð·Ð°Ð»Ð¸ÑˆÐºÐ¾Ð²Ð° Ð±Ð°Ð»Ð°Ð½ÑÐ¾Ð²Ð° Ð²Ð°Ñ€Ñ‚Ñ–ÑÑ‚ÑŒ (std::accumulate): "
         << catalog.totalResidualValue() << "\n\n";
 
-    std::cout << "[5] Ïåðåâ³ðêà çàõèñòó â³ä íåêîðåêòíîãî ââîäó (operator>>):\n";
+    std::cout << "[5] ÐŸÐµÑ€ÐµÐ²Ñ–Ñ€ÐºÐ° Ð·Ð°Ñ…Ð¸ÑÑ‚Ñƒ Ð²Ñ–Ð´ Ð½ÐµÐºÐ¾Ñ€ÐµÐºÑ‚Ð½Ð¾Ð³Ð¾ Ð²Ð²Ð¾Ð´Ñƒ operator:\n";
     std::istringstream bad_input("\"INV-999\" \"HP ProDesk\" \"Core i5\" NOT_AN_INT 500.00");
     LabPc target{ "INV-001", "Keep Me", "Ryzen 3", 8, Money(5000, 0) };
     if (!(bad_input >> target)) {
-        std::cout << "    Ïîìèëêà ôîðìàòó ïðè ÷èòàíí³; ïîïåðåäí³é îá'ºêò çáåðåæåíî: "
+        std::cout << "    ÐŸÐ¾Ð¼Ð¸Ð»ÐºÐ° Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚Ñƒ Ð¿Ñ€Ð¸ Ñ‡Ð¸Ñ‚Ð°Ð½Ð½Ñ–; Ð¿Ð¾Ð¿ÐµÑ€ÐµÐ´Ð½Ñ–Ð¹ Ð¾Ð±'Ñ”ÐºÑ‚ Ð·Ð±ÐµÑ€ÐµÐ¶ÐµÐ½Ð¾: "
             << target << "\n\n";
     }
 
-    std::cout << "[6] Öèêë çàïèñó òà â³äíîâëåííÿ êàòàëîãó ç ôàéëó catalog.txt:\n";
+    std::cout << "[6] Ð¦Ð¸ÐºÐ» Ð·Ð°Ð¿Ð¸ÑÑƒ Ñ‚Ð° Ð²Ñ–Ð´Ð½Ð¾Ð²Ð»ÐµÐ½Ð½Ñ ÐºÐ°Ñ‚Ð°Ð»Ð¾Ð³Ñƒ Ð· Ñ„Ð°Ð¹Ð»Ñƒ catalog.txt:\n";
     const char* filename = "catalog.txt";
     {
         std::ofstream out(filename);
@@ -81,10 +81,10 @@ int main() {
     );
 
     if (equal_items && catalog.items().size() == restored.items().size()) {
-        std::cout << "    Ðåçóëüòàò: êàòàëîã â³äíîâëåíî áåç âòðàò\n";
+        std::cout << "    Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚: ÐºÐ°Ñ‚Ð°Ð»Ð¾Ð³ Ð²Ñ–Ð´Ð½Ð¾Ð²Ð»ÐµÐ½Ð¾ Ð±ÐµÐ· Ð²Ñ‚Ñ€Ð°Ñ‚\n";
     }
     else {
-        std::cout << "    Ðåçóëüòàò: ïîìèëêà â³äíîâëåííÿ êàòàëîãó\n";
+        std::cout << "    Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚: Ð¿Ð¾Ð¼Ð¸Ð»ÐºÐ° Ð²Ñ–Ð´Ð½Ð¾Ð²Ð»ÐµÐ½Ð½Ñ ÐºÐ°Ñ‚Ð°Ð»Ð¾Ð³Ñƒ\n";
     }
 
     return 0;
