@@ -49,9 +49,9 @@ int main() {
 
     std::set<LabPc> pc_set(catalog.items().begin(), catalog.items().end());
     std::cout << "\n[4] Перевірка унікальності та загальної вартості:\n"
-        << "    Елементів у std::vector: " << catalog.items().size()
-        << ", унікальних у std::set: " << pc_set.size() << '\n'
-        << "    Загальна залишкова балансова вартість (std::accumulate): "
+        << "    Елементів: " << catalog.items().size()
+        << ", унікальних: " << pc_set.size() << '\n'
+        << "    Загальна залишкова балансова вартість: "
         << catalog.totalResidualValue() << "\n\n";
 
     std::cout << "[5] Перевірка захисту від некоректного вводу operator:\n";
