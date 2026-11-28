@@ -24,7 +24,7 @@ public:
         return res;
     }
 
-    // Канонічні складені присвоєння — єдине місце з базовою логікою
+    // Канонічні складені присвоєння єдине місце з базовою логікою
     Money& operator+=(const Money& other) noexcept {
         cents_ += other.cents_;
         return *this;

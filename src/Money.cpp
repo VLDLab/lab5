@@ -33,7 +33,6 @@ std::istream& operator>>(std::istream& is, Money& amount) {
         return is;
     }
 
-    // Очікуваний формат: [+-]грн або [+-]грн.коп (рівно 2 цифри після крапки)
     std::size_t pos = 0;
     bool neg = false;
     if (token[pos] == '+' || token[pos] == '-') {
